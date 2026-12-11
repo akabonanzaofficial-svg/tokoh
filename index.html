@@ -51,22 +51,34 @@
 
     .playfair { font-family: 'Playfair Display', serif; }
 
+    /* Kustomisasi Hero Section */
+    .hero-section {
+      height: 85vh;
+      height: 85dvh;
+      min-height: 500px;
+    }
+    @media (min-width: 768px) {
+      .hero-section {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 650px;
+      }
+    }
+
     .navbar-glass {
       background: rgba(0,0,0,0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
 
-    .hero-section { height: 100vh; height: 100dvh; min-height: 600px; }
-
     .hero-overlay {
-      background: linear-gradient(to right, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.50) 55%, rgba(0,0,0,0.20) 100%);
+      background: linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.50) 55%, rgba(0,0,0,0.20) 100%);
     }
 
     .hero-img {
       filter: grayscale(55%) contrast(1.05);
       object-fit: cover;
-      object-position: center top;
+      object-position: center 25%; /* Fokus ke wajah/badan atas */
     }
 
     @keyframes badge-pulse {
@@ -98,7 +110,6 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    /* Timeline vertical line — aligned to icon center */
     .timeline-item:not(:last-child)::before {
       content: '';
       position: absolute;
@@ -149,7 +160,6 @@
       padding-right: 36px !important;
     }
 
-    /* Native line-clamp utilities (fallback) */
     .line-clamp-2 {
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -163,22 +173,16 @@
       overflow: hidden;
     }
 
-    /* Article typography (replaces tailwind prose) */
     .article-body p { margin-bottom: 1rem; line-height: 1.75; }
-
-    /* Sticky sub-nav offsets below navbar */
     .sticky-subnav { top: 64px; }
-
-    /* Modal scroll lock fallback */
     body.modal-open { overflow: hidden; }
-
-    /* Scrollbar hide for horizontal chip row */
     .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
 
-    @media (max-width: 640px) {
+    /* Penyesuaian Overlay di Mobile agar teks lebih terbaca */
+    @media (max-width: 768px) {
       .hero-overlay {
-        background: linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.75) 70%, rgba(0,0,0,0.92) 100%);
+        background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.75) 60%, rgba(0,0,0,0.95) 100%);
       }
     }
   </style>
@@ -401,7 +405,8 @@
     function Beranda({ setPage }) {
       return (
         <div className="section-enter">
-          <section className="hero-section relative flex items-end pb-20 sm:pb-24 overflow-hidden bg-gradient-to-br from-neutral-900 to-neutral-800">
+          {/* Section Hero dengan tinggi yang disesuaikan untuk mobile */}
+          <section className="hero-section relative flex items-end pb-12 sm:pb-20 overflow-hidden bg-neutral-950">
             <img
               src="https://lh3.googleusercontent.com/d/1GR_fgtdqbfcYVM4w0OstimYfW6xW-j4S"
               alt="Ahmad Rifai"
@@ -410,35 +415,44 @@
               onError={e => { e.currentTarget.style.display = 'none'; }}
             />
             <div className="hero-overlay absolute inset-0"></div>
-            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            
+            <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full">
               <div className="max-w-md">
-                <p className="text-red-400 text-xs font-bold tracking-widest uppercase mb-4">Tokoh Sunda</p>
-                <h1 className="playfair text-5xl sm:text-6xl lg:text-7xl font-black text-white leading-none mb-5">
+                <p className="text-red-400 text-[10px] sm:text-xs font-bold tracking-widest uppercase mb-2 sm:mb-4">Tokoh Sunda</p>
+                
+                {/* Huruf H1 diperkecil di mobile */}
+                <h1 className="playfair text-4xl sm:text-6xl lg:text-7xl font-black text-white leading-[1.05] mb-3 sm:mb-5">
                   Ahmad<br/>Rifai
                 </h1>
-                <div className="badge-pulse inline-block bg-red-600 text-white text-xs font-bold tracking-widest uppercase px-5 py-2 rounded-sm mb-6 sm:mb-8">
+                
+                {/* Badge diperkecil di mobile */}
+                <div className="badge-pulse inline-block bg-red-600 text-white text-[10px] sm:text-xs font-bold tracking-widest uppercase px-4 py-1.5 sm:px-5 sm:py-2 rounded-sm mb-4 sm:mb-8">
                   Bersama Indonesia Maju
                 </div>
-                <p className="text-neutral-300 text-sm leading-relaxed mb-6 sm:mb-8 max-w-sm">
+                
+                <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed mb-5 sm:mb-8 max-w-[280px] sm:max-w-sm">
                   Memimpin dengan integritas, berjuang untuk kesejahteraan seluruh rakyat Indonesia dari Sabang sampai Merauke.
                 </p>
-                <div className="flex flex-wrap gap-3">
+                
+                {/* Tombol proporsional di mobile */}
+                <div className="flex flex-wrap gap-2.5 sm:gap-3">
                   <button
                     onClick={() => setPage('tentang')}
-                    className="bg-red-600 hover:bg-red-700 text-white font-bold text-sm px-6 sm:px-7 py-3 rounded transition-colors"
+                    className="bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm px-5 py-2.5 sm:px-7 sm:py-3 rounded transition-colors"
                   >
                     Kenali Lebih Dekat
                   </button>
                   <button
                     onClick={() => setPage('program')}
-                    className="border border-white text-white hover:bg-white hover:text-black font-bold text-sm px-6 sm:px-7 py-3 rounded transition-colors"
+                    className="border border-white text-white hover:bg-white hover:text-black font-bold text-xs sm:text-sm px-5 py-2.5 sm:px-7 sm:py-3 rounded transition-colors"
                   >
                     Lihat Program
                   </button>
                 </div>
               </div>
             </div>
-            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10">
+            {/* Garis indikator scroll hanya muncul di desktop */}
+            <div className="hidden md:flex absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-2 z-10">
               <div className="w-px h-10 bg-gradient-to-b from-neutral-400 to-transparent animate-pulse"></div>
             </div>
           </section>
@@ -966,20 +980,15 @@
       const closeBtnRef = useRef(null);
       const lastFocusRef = useRef(null);
 
-      // Sync from navbar search
       useEffect(() => { if (initialSearch) setSearchQuery(initialSearch); }, [initialSearch]);
-
-      // Reset pagination when filter / query changes
       useEffect(() => { setVisibleCount(6); }, [filter, searchQuery]);
 
-      // Modal — Esc, scroll lock, focus
       useEffect(() => {
         if (!selectedNews) return;
         lastFocusRef.current = document.activeElement;
         const onKey = (e) => { if (e.key === 'Escape') setSelectedNews(null); };
         document.addEventListener('keydown', onKey);
         document.body.classList.add('modal-open');
-        // defer focus
         setTimeout(() => closeBtnRef.current?.focus(), 50);
         return () => {
           document.removeEventListener('keydown', onKey);
@@ -1508,7 +1517,6 @@
       const [page, setPageState]   = useState(getPageFromHash);
       const [beritaSearch, setBeritaSearch] = useState('');
 
-      // Sync state from URL on load & hash change (back/forward)
       useEffect(() => {
         const onHash = () => {
           const p = getPageFromHash();
